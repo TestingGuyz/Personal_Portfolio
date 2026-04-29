@@ -1,0 +1,50 @@
+AI/ML Projects:
+
+Dokai: A healthcare AI platform featuring basic and advanced modes. It assists with general and patient-specific healthcare queries using web search, voice input/output, and multimodal processing (text, voice, images, and files).
+Check it out here:
+- https://github.com/TestingGuyz/Dokai_basic-Healthcare-AI.git
+- https://github.com/TestingGuyz/Dokai_advance-Healthcare-AI.git
+
+Ego: A coding assistant with basic and advanced modes. It can write code, debug errors, and generate frontend code from website images. While in its early stages, it fulfills essential coding requirements.
+Check it out here:
+- https://github.com/TestingGuyz/Ego-basic-Coding-Assistant.git
+- https://github.com/TestingGuyz/Ego-advance-Coding-Assistant.git
+
+Military Vision AI: A military-grade vision model with dual modes (image upload and real-time camera). It achieves at least 90% accuracy using custom-trained Roboflow models and enhanced public models. The camera mode features a multi-stage verification process:
+- Stage 1: Non-Maximal Suppression (NMS) & Heuristic Filtering.
+- Stage 2: AI Verification via Gemini.
+It includes GPS integration for object localization and image storage with metadata.
+Check it out here:
+- https://github.com/TestingGuyz/MPBlitz-25_Spy_Military_Car_Final.git
+
+
+Major Ongoing Projects:
+
+Moi: "Giving AI eyes to see the world." This project introduces a novel training approach by combining Meta's DINOv3 with Gemini Live. It performs object detection with bounding boxes, provides detailed descriptions, and conducts web searches for relevant information like pricing. It utilizes three agentic AI backends for task orchestration.
+
+HANUMAN: An Alexa-inspired assistant embodying the persona of Lord Hanuman. It features STT/TTS with a custom ElevenLabs voice. Capabilities include games (Rock, Paper, Scissors), query handling, music playback, web search, and jokes, all triggered by a wake word and specific mode commands.
+
+
+Robotics Projects:
+
+- Military Vision AI: AI running on an ESP32-CAM mounted on a mobile-controlled car (web-hosted interface).
+- AgroXpert: Developed for a State-level hackathon. Uses ESP32 with temperature, humidity, and soil moisture sensors. Features an AI crop recommendation system and an automated watering system (relay/pump).
+- Flood Protector: An automated disaster prevention system that redirects water when critical levels are detected. Uses water level sensors, Arduino Uno R3, relays, pumps, and IR sensors.
+- Voice-Controlled Car: A vehicle responsive to Arduino app commands.
+- Object Detection Car: An autonomous vehicle that stops upon detecting nearby obstacles.
+
+Currently developing HANUMAN using Raspberry Pi Zero 2W, microphone, and speaker modules.
+
+
+Web Development Projects:
+
+- "Towards The Techade With Values Well Laid": Award-winning (1st prize) inter-school competition website.
+- Web-based Ubuntu OS: An experiment testing the capabilities of Gemini 1.5 Pro (Thinking) in operating system simulation.
+- Habit Tracker: A sleek, elegant daily habit tracker with event management, timers, notifications, and to-do lists.
+- Personal Portfolios: Multiple portfolio designs, including CLI-style and minimalist versions.
+- Robotics & Celebration Sites: Various websites for robotics projects and personalized celebratory pages.
+
+
+App Development:
+
+Campus Connect: A cross-platform (iOS/Android) school management app featuring calendars, timetables, secure dashboards for students/teachers/admins, attendance tracking, and contact management.

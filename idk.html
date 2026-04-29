@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EgoisticCoderX — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font: 'JetBrains Mono', 'Fira Code', monospace;
+  --radius: 12px;
+  --tr: 0.2s ease;
+}
+
+[data-theme="dark"] {
+  --bg:          #1a1b1e;
+  --surface:     #1e2025;
+  --surface2:    #252830;
+  --border:      #2e3340;
+  --border2:     #3a4255;
+  --text:        #d8d4cc;
+  --text-muted:  #6b7590;
+  --text-dim:    #404a5e;
+  --accent:      #c9a96e;
+  --accent2:     #e4c98b;
+  --green:       #5fb882;
+  --blue:        #6aadcf;
+  --red:         #d96e6e;
+  --purple:      #9e8fd6;
+  --yellow:      #d4b95a;
+  --ps-user:     #6aadcf;
+  --ps-host:     #5fb882;
+  --ps-path:     #9e8fd6;
+  --cursor:      #c9a96e;
+  --scrollthumb: #2e3a50;
+  --titlebar:    #16181d;
+  --titlebar2:   #12141a;
+}
+
+[data-theme="light"] {
+  --bg:          #eae5d8;
+  --surface:     #f0ebe0;
+  --surface2:    #e6e0d2;
+  --border:      #c4bbaa;
+  --border2:     #b5ab98;
+  --text:        #1a1710;
+  --text-muted:  #7a7060;
+  --text-dim:    #b0a898;
+  --accent:      #8c5e14;
+  --accent2:     #6b4610;
+  --green:       #276a3c;
+  --blue:        #245e8a;
+  --red:         #a03030;
+  --purple:      #5040a0;
+  --yellow:      #8a6810;
+  --ps-user:     #245e8a;
+  --ps-host:     #276a3c;
+  --ps-path:     #5040a0;
+  --cursor:      #8c5e14;
+  --scrollthumb: #c0b8a4;
+  --titlebar:    #e0d9c8;
+  --titlebar2:   #d4ccba;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13.5px;
+  line-height: 1.65;
+  overflow: hidden;
+  transition: background var(--tr), color var(--tr);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+}
+
+/* ═══════════════ WINDOW ═══════════════ */
+.window {
+  width: 100%;
+  max-width: 900px;
+  height: calc(100vh - 48px);
+  max-height: 680px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 0 0.5px rgba(0,0,0,0.55),
+    0 40px 100px rgba(0,0,0,0.50),
+    0 10px 30px rgba(0,0,0,0.3),
+    inset 0 0.5px 0 rgba(255,255,255,0.05);
+  transition: border-color var(--tr);
+}
+
+/* ─── macOS titlebar ─── */
+.titlebar {
+  background: linear-gradient(180deg, var(--titlebar) 0%, var(--titlebar2) 100%);
+  border-bottom: 1px solid var(--border);
+  height: 40px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  user-select: none;
+  position: relative;
+}
+
+.tl-group { display: flex; align-items: center; gap: 8px; z-index: 2; }
+
+.tl {
+  width: 13px; height: 13px; border-radius: 50%;
+  cursor: pointer; position: relative;
+  box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.2);
+  transition: filter 0.1s;
+}
+.tl:hover { filter: brightness(0.85); }
+
+.tl-close  { background: #ff5f57; }
+.tl-min    { background: #febc2e; }
+.tl-max    { background: #28c840; }
+
+.tl-close::after, .tl-min::after, .tl-max::after {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; font-weight: 800; line-height: 1;
+  color: rgba(0,0,0,0.55); opacity: 0;
+  transition: opacity 0.1s;
+}
+.tl-group:hover .tl-close::after { content:"✕"; opacity: 1; }
+.tl-group:hover .tl-min::after   { content:"−"; opacity: 1; }
+.tl-group:hover .tl-max::after   { content:"⤢"; opacity: 1; font-size:7px; }
+
+/* centred title — absolutely positioned so it doesn't shift */
+.tb-center {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.tb-main { font-size: 12.5px; font-weight: 400; color: var(--text-muted); letter-spacing: 0.03em; }
+.tb-sub  { font-size: 10px; color: var(--text-dim); margin-top: 1px; }
+
+.tb-right { margin-left: auto; z-index: 2; }
+
+.theme-btn {
+  background: none; border: 1px solid var(--border2);
+  color: var(--text-muted); cursor: pointer;
+  font-family: var(--font); font-size: 10.5px;
+  padding: 3px 10px; border-radius: 5px;
+  transition: all 0.13s; letter-spacing: 0.03em;
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ─── Linux-style tab strip ─── */
+.tab-strip {
+  background: var(--titlebar2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 14px;
+  display: flex; align-items: flex-end; gap: 2px;
+  flex-shrink: 0;
+}
+.tab {
+  font-size: 11px; color: var(--text-dim);
+  padding: 5px 14px 4px;
+  border: 1px solid transparent; border-bottom: none;
+  border-radius: 5px 5px 0 0;
+  cursor: pointer; transition: all 0.12s;
+}
+.tab.active { background: var(--surface); border-color: var(--border); color: var(--text-muted); }
+.tab:not(.active):hover { color: var(--text-muted); }
+.tab-plus { font-size: 14px; padding: 3px 8px 4px; color: var(--text-dim); cursor: default; }
+
+/* ─── scrollable body ─── */
+.term-body {
+  flex: 1; background: var(--surface);
+  overflow-y: auto; overflow-x: hidden;
+  padding: 16px 22px 6px;
+  transition: background var(--tr);
+}
+.term-body::-webkit-scrollbar { width: 5px; }
+.term-body::-webkit-scrollbar-track { background: transparent; }
+.term-body::-webkit-scrollbar-thumb { background: var(--scrollthumb); border-radius: 3px; }
+
+/* ─── input row ─── */
+.input-row {
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 9px 22px 11px;
+  display: flex; align-items: center;
+  flex-shrink: 0; transition: background var(--tr);
+}
+.ps1 { display: flex; align-items: center; white-space: nowrap; }
+.ps-user   { color: var(--ps-user);  font-weight: 500; font-size: 13px; }
+.ps-at     { color: var(--text-dim); font-size: 13px; }
+.ps-host   { color: var(--ps-host);  font-weight: 500; font-size: 13px; }
+.ps-colon  { color: var(--text-dim); font-size: 13px; }
+.ps-path   { color: var(--ps-path);  font-size: 13px; }
+.ps-dollar { color: var(--text-muted); font-size: 13px; margin: 0 8px 0 4px; }
+
+.cmd-input {
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--text); font-family: var(--font);
+  font-size: 13px; caret-color: var(--cursor);
+}
+.cmd-input::placeholder { color: var(--text-dim); font-style: italic; }
+
+/* ═══════════════ OUTPUT ═══════════════ */
+.ob { margin-bottom: 2px; }
+
+.prompt-echo {
+  display: flex; align-items: baseline;
+  margin-bottom: 5px; font-size: 13px;
+  flex-wrap: wrap;
+}
+.pe-cmd { color: var(--text); margin-left: 8px; }
+
+.ln { font-size: 13px; line-height: 1.7; }
+.muted  { color: var(--text-muted); }
+.dim    { color: var(--text-dim); }
+.accent { color: var(--accent); }
+.green  { color: var(--green); }
+.blue   { color: var(--blue); }
+.red    { color: var(--red); }
+.purple { color: var(--purple); }
+.yellow { color: var(--yellow); }
+.bold   { font-weight: 600; }
+
+.st { color: var(--accent); font-weight: 500; font-size: 11.5px; margin: 8px 0 3px; letter-spacing: 0.07em; text-transform: uppercase; }
+.hr { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
+
+.cmd-grid { display: grid; grid-template-columns: 185px 1fr; row-gap: 1px; margin: 2px 0; }
+.cg-k { color: var(--green);      font-size: 12.5px; padding: 1.5px 0; }
+.cg-v { color: var(--text-muted); font-size: 12.5px; padding: 1.5px 0; }
+
+.tag { display:inline-block; font-size:11px; border:1px solid var(--border2); color:var(--text-muted); padding:1px 6px; border-radius:4px; margin:2px 3px 2px 0; }
+.ta { border-color:var(--accent); color:var(--accent); }
+.tg { border-color:var(--green);  color:var(--green); }
+.tb { border-color:var(--blue);   color:var(--blue); }
+.tp { border-color:var(--purple); color:var(--purple); }
+.ty { border-color:var(--yellow); color:var(--yellow); }
+
+.pb-row   { display:flex; align-items:center; gap:10px; margin:2.5px 0; }
+.pb-lbl   { color:var(--text-muted); font-size:12px; min-width:150px; }
+.pb-track { flex:1; height:3px; background:var(--border2); border-radius:2px; max-width:220px; overflow:hidden; }
+.pb-fill  { height:100%; border-radius:2px; background:var(--accent); }
+.pb-pct   { color:var(--accent); font-size:11.5px; min-width:34px; text-align:right; }
+
+.proj-card { border:1px solid var(--border); border-radius:7px; padding:10px 14px; margin:5px 0; background:var(--surface2); transition:border-color 0.15s; }
+.proj-card:hover { border-color:var(--accent); }
+.proj-name { color:var(--accent); font-weight:600; font-size:13px; margin-bottom:3px; }
+.proj-desc { color:var(--text-muted); font-size:12px; margin-bottom:6px; line-height:1.5; }
+.lnk { color:var(--blue); cursor:pointer; text-decoration:underline; font-size:12px; }
+.lnk:hover { color:var(--accent2); }
+
+.calc-box { background:var(--surface2); border:1px solid var(--border2); border-radius:6px; padding:10px 14px; margin:4px 0; display:flex; align-items:center; gap:12px; }
+.calc-expr { color:var(--text-muted); font-size:12.5px; }
+.calc-eq   { color:var(--text-dim); }
+.calc-res  { color:var(--green); font-weight:600; font-size:15px; }
+
+.ping-row { font-size:12.5px; color:var(--text-muted); margin:1px 0; }
+.ping-ms  { color:var(--green); }
+
+.nf-wrap { display:flex; gap:24px; align-items:flex-start; margin:4px 0; }
+.nf-logo { font-size:10.5px; line-height:1.25; white-space:pre; flex-shrink:0; color:var(--accent); }
+.nf-info { display:flex; flex-direction:column; gap:2px; }
+.nf-k    { color:var(--accent); font-weight:600; }
+.nf-v    { color:var(--text-muted); }
+
+.man-wrap   { border-left:2px solid var(--border2); padding-left:12px; margin:4px 0; }
+.man-hd     { color:var(--accent); font-weight:600; margin-bottom:4px; }
+.man-sec    { color:var(--blue); font-size:12px; margin:6px 0 2px; text-transform:uppercase; letter-spacing:.05em; }
+.man-body   { color:var(--text-muted); font-size:12.5px; }
+.man-option { color:var(--green); }
+
+.sys-row { font-size:12.5px; margin:2px 0; }
+.sys-k   { color:var(--blue); display:inline-block; min-width:120px; }
+.sys-v   { color:var(--text-muted); }
+
+.banner-pre { color:var(--accent); font-size:11px; line-height:1.3; white-space:pre; }
+
+@keyframes fadeSlide { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+.fade { animation: fadeSlide 0.16s ease forwards; }
+</style>
+</head>
+<body>
+
+<div class="window">
+
+  <!-- macOS titlebar -->
+  <div class="titlebar">
+    <div class="tl-group">
+      <div class="tl tl-close"></div>
+      <div class="tl tl-min"></div>
+      <div class="tl tl-max"></div>
+    </div>
+    <div class="tb-center">
+      <div class="tb-main">EgoisticCoderX &mdash; portfolio.sh</div>
+      <div class="tb-sub">zsh &nbsp;·&nbsp; ~</div>
+    </div>
+    <div class="tb-right">
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">&#9788; light</button>
+    </div>
+  </div>
+
+  <!-- Linux tab strip -->
+  <div class="tab-strip">
+    <div class="tab active">zsh &nbsp;1</div>
+    <div class="tab-plus">+</div>
+  </div>
+
+  <!-- output -->
+  <div class="term-body" id="termBody"></div>
+
+  <!-- input with bash PS1 -->
+  <div class="input-row">
+    <div class="ps1">
+      <span class="ps-user">visitor</span>
+      <span class="ps-at">@</span>
+      <span class="ps-host">portfolio</span>
+      <span class="ps-colon">:</span>
+      <span class="ps-path">~</span>
+      <span class="ps-dollar">$</span>
+    </div>
+    <input class="cmd-input" id="cmdInput" type="text"
+      placeholder="type a command… (try 'help')"
+      autocomplete="off" autocorrect="off" spellcheck="false">
+  </div>
+
+</div>
+
+<script>
+/* ══════════════════════════════════
+   DATA
+══════════════════════════════════ */
+const U = {
+  name:     "EgoisticCoderX",
+  handle:   "TestingGuyz",
+  tagline:  "AI/ML Enthusiast · Frontend Developer · Solo Dev",
+  location: "India",
+  github:   "https://github.com/TestingGuyz",
+  linkedin: "https://linkedin.com/in/yourusername",
+  twitter:  "https://twitter.com/yourusername",
+  email:    "hello@yourdomain.dev",
+  website:  "https://yourdomain.dev",
+  os:       "Windows / Ubuntu / macOS",
+  shell:    "zsh / powershell",
+  editor:   "VS Code / Cursor",
+  terminal: "Windows Terminal",
+
+  about: [
+    "I'm a developer with a deep focus on AI/ML systems and frontend engineering.",
+    "Currently building Dokai — a medical AI platform powered by MedGemma 4B,",
+    "combining multimodal perception, clinical reasoning, and voice input",
+    "to make intelligent healthcare assistance genuinely accessible.",
+    "",
+    "I generally prefer to make systems that are technically and practically useful to our world.",
+    "My motto is: \"To code like never before\" — and thus I keep upgrading my skills in the field of AI/ML.",
+    "I am a solo dev aiming to be an AI/ML scientist, currently 13 years old.",
+    "Testing, prototypes, experiments, and final AI projects live here.",
+  ],
+
+  skills: {
+    "Languages":      ["Python", "Java", "HTML", "CSS (Basic)"],
+    "AI / ML":        ["PyTorch", "Transformers", "Hugging Face", "OpenCV", "NumPy", "Pandas", "Groq Cloud", "OpenRouter"],
+    "Frontend":       ["HTML", "CSS", "Flask (Backend)", "JavaScript"],
+    "Databases":      ["Aura DB (Neo4j)", "SQLite", "Supabase"],
+    "Notebooks":      ["Kaggle Notebook", "Google Colab"],
+    "Other":          ["GitHub", "Arduino", "Linux (Ubuntu)", "macOS"],
+  },
+
+  proficiency: [
+    ["Python / AI",       92],
+    ["Frontend Dev",      85],
+    ["Robotics / Arduino", 80],
+    ["Databases",         75],
+  ],
+
+  projects: [
+    {
+      name: "Dokai — Medical AI Platform",
+      desc: "Healthcare assistant on MedGemma 4B. Multimodal medical image understanding, chain-of-thought clinical reasoning, voice input via Whisper.",
+      tech: ["Python","MedGemma","Unsloth","LangGraph","Whisper","FastAPI"],
+      link: "https://github.com/TestingGuyz",
+      status: "Working",
+    },
+    {
+      name: "MPBlitz-25_Spy_Military_Car",
+      desc: "ESP32_CAM + Roboflow Military AI + Storage + GPS. Features multi-stage verification (NMS, Heuristic Filter, Gemini AI Verifier).",
+      tech: ["ESP32","Roboflow","Gemini","GPS"],
+      link: "https://github.com/TestingGuyz/MPBlitz-25_Spy_Military_Car_Final.git",
+      status: "Done",
+    },
+    {
+      name: "Moi",
+      desc: "Giving AI eyes to see the world. Integration of Gemini Live + Meta DINOv3 for real-time perception.",
+      tech: ["Gemini Live","Meta DINOv3","Vision"],
+      link: "https://github.com/TestingGuyz/Moi_Developing.git",
+      status: "Working",
+    },
+    {
+      name: "Disaster Management Car",
+      desc: "Field-deployable AI hub — multi-model inference (xView2, YOLOv8, LADI-v2, Groq Vision) with real-time zone scoring and GPS.",
+      tech: ["Raspberry Pi","YOLOv8","Groq","OpenStreetMap"],
+      link: "https://github.com/TestingGuyz/Xaviers_Final_Robotics.git",
+      status: "Done",
+    },
+    {
+      name: "Web-based Ubuntu OS",
+      desc: "A simulation of the Ubuntu OS running entirely in your browser.",
+      tech: ["HTML","CSS","JavaScript","AI"],
+      link: "https://github.com/TestingGuyz/Web-based-Ubuntu-OS-.git",
+      status: "Done",
+    },
+  ],
+};
+
+/* ══════════════════════════════════
+   ENGINE
+══════════════════════════════════ */
+const termBody = document.getElementById("termBody");
+const input    = document.getElementById("cmdInput");
+let cmdHistory = [], histIdx = -1;
+const SESSION_START = Date.now();
+
+function el(tag, cls) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls + " fade";
+  return e;
+}
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function ln(txt, cls="") {
+  const d = el("div","ln " + cls); d.textContent = txt; return d;
+}
+function hln(html, cls="") {
+  const d = el("div","ln " + cls); d.innerHTML = html; return d;
+}
+function hr() { return el("hr","hr"); }
+function st(t) { const d = el("div","st"); d.textContent = t; return d; }
+
+function push(...nodes) {
+  const w = el("div","ob fade");
+  for (const n of nodes) {
+    if (typeof n === "string") w.appendChild(ln(n));
+    else w.appendChild(n);
+  }
+  termBody.appendChild(w);
+  termBody.scrollTop = termBody.scrollHeight;
+}
+
+function echoPrompt(cmd) {
+  const d = el("div","prompt-echo fade");
+  d.innerHTML =
+    `<span class="ps-user">visitor</span><span class="ps-at">@</span>` +
+    `<span class="ps-host">portfolio</span><span class="ps-colon">:</span>` +
+    `<span class="ps-path">~</span><span class="ps-dollar">$</span>` +
+    `<span class="pe-cmd">${esc(cmd)}</span>`;
+  termBody.appendChild(d);
+}
+
+function openLink(url) { window.open(url,"_blank","noopener,noreferrer"); }
+
+/* ══════════════════════════════════
+   COMMANDS
+══════════════════════════════════ */
+const CMD = {
+
+  help() {
+    const t = el("div","ob fade");
+    const row = (k,v) => {
+      const g = el("div","cmd-grid");
+      const kk = el("div","cg-k"); kk.textContent = k;
+      const vv = el("div","cg-v"); vv.textContent = v;
+      g.appendChild(kk); g.appendChild(vv); t.appendChild(g);
+    };
+    t.appendChild(st("// Portfolio"));
+    row("about",         "Bio, stack, and what I'm building");
+    row("whoami",        "One-line intro");
+    row("skills",        "Tech stack and proficiency bars");
+    row("projects",      "All projects with status and links");
+    row("download",      "Download full project summary (.txt)");
+    row("github",        "Open GitHub profile in new tab");
+    row("social",        "All social links");
+    row("contact",       "Get in touch");
+    t.appendChild(st("// Interactive Shell"));
+    row("calc <expr>",   "Maths evaluator  — e.g. calc 2^10 + 55/5");
+    row("print <text>",  "Print a line of text");
+    row("echo <text>",   "Alias for print");
+    row("ping <host>",   "Simulated network ping");
+    row("run <script>",  "Fake-execute a script with stdout");
+    row("neofetch",      "System and environment info");
+    row("uptime",        "Session uptime and command count");
+    row("man <cmd>",     "Manual page for a command");
+    row("time",          "Current date and time + timezone");
+    row("cd <section>",  "Navigate to a section directly");
+    row("pwd",           "Print working directory");
+    t.appendChild(st("// System"));
+    row("theme",         "Toggle light / dark mode");
+    row("banner",        "Show welcome banner again");
+    row("clear  / cls",  "Clear terminal output");
+    row("exit",          "End session");
+    t.appendChild(hr());
+    t.appendChild(hln(`<span class="dim">↑ ↓ arrows for history &nbsp;·&nbsp; Tab to autocomplete &nbsp;·&nbsp; Ctrl+L to clear</span>`));
+    termBody.appendChild(t); termBody.scrollTop = termBody.scrollHeight;
+  },
+
+  about() {
+    const t = el("div","ob fade");
+    t.appendChild(hln(`<span class="accent bold">// ${esc(U.name)}</span>`));
+    t.appendChild(ln(U.tagline,"muted"));
+    t.appendChild(hr());
+    U.about.forEach(l => { const d = el("div","ln"); d.textContent = l; t.appendChild(d); });
+    t.appendChild(hr());
+    [
+      ["location", U.location, ""],
+      ["website",  U.website,  U.website],
+      ["os",       U.os,       ""],
+      ["shell",    U.shell,    ""],
+      ["editor",   U.editor,   ""],
+    ].forEach(([k,v,href]) => {
+      const d = el("div","ln");
+      const kp = k.padEnd(10);
+      if (href)
+        d.innerHTML = `<span class="dim">${kp}</span>  <span class="lnk" onclick="openLink('${href}')">${esc(v)}</span>`;
+      else
+        d.innerHTML = `<span class="dim">${kp}</span>  <span class="muted">${esc(v)}</span>`;
+      t.appendChild(d);
+    });
+    termBody.appendChild(t); termBody.scrollTop = termBody.scrollHeight;
+  },
+
+  whoami() { push(`EgoisticCoderX — AI/ML Enthusiast`); },
+
+  skills() {
+    const t = el("div","ob fade");
+    t.appendChild(hln(`<span class="accent bold">// Skills</span>`));
+    t.appendChild(hr());
+    const tagCls = ["ta","tg","tb","tp","ty",""];
+    let ci = 0;
+    Object.entries(U.skills).forEach(([cat, items]) => {
+      t.appendChild(st(cat));
+      const row = el("div"); row.style.cssText = "display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;";
+      items.forEach(s => { const tg = el("span","tag "+tagCls[ci%tagCls.length]); tg.textContent = s; row.appendChild(tg); });
+      ci++; t.appendChild(row);
+    });
+    t.appendChild(hr());
+    t.appendChild(st("Proficiency"));
+    U.proficiency.forEach(([name,pct]) => {
+      const row = el("div","pb-row");
+      const lbl = el("div","pb-lbl"); lbl.textContent = name;
+      const trk = el("div","pb-track");
+      const fill = el("div","pb-fill"); fill.style.width = pct+"%";
+      trk.appendChild(fill);
+      const p = el("div","pb-pct"); p.textContent = pct+"%";
+      row.appendChild(lbl); row.appendChild(trk); row.appendChild(p);
+      t.appendChild(row);
+    });
+    termBody.appendChild(t); termBody.scrollTop = termBody.scrollHeight;
+  },
+
+  experience() {
+    const t = el("div","ob fade");
+    t.appendChild(hln(`<span class="accent bold">// Experience</span>`));
+    U.experience.forEach((exp,i) => {
+      if (i>0) t.appendChild(hr());
+      const r = el("div","ln bold"); r.style.color="var(--accent)"; r.textContent = exp.role;
+      const o = el("div","ln"); o.textContent = exp.org;
+      const p = el("div","ln muted"); p.textContent = exp.period;
+      t.appendChild(r); t.appendChild(o); t.appendChild(p);
+      const gap = el("div"); gap.style.height="5px"; t.appendChild(gap);
+      exp.pts.forEach(pt => { const d = el("div","ln muted"); d.textContent = "  · "+pt; t.appendChild(d); });
+    });
+    termBody.appendChild(t); termBody.scrollTop = termBody.scrollHeight;
+  },
+
+  projects() {
+    const t = el("div","ob fade");
+    t.appendChild(hln(`<span class="accent bold">// Projects</span>`));
+    const g = el("div"); g.style.height="6px"; t.appendChild(g);
+    U.projects.forEach(p => {
+      const card = el("div","proj-card");
+      const nm = el("div","proj-name"); nm.textContent = p.name;
+      const sc = p.status==="Done" ? "var(--green)" : "var(--blue)";
+      const badge = el("span","tag"); badge.textContent=p.status;
+      badge.style.cssText=`border-color:${sc};color:${sc};font-size:10px;float:right;`;
+      nm.appendChild(badge);
+      const desc = el("div","proj-desc"); desc.textContent = p.desc;
+      const tags = el("div"); tags.style.cssText="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:7px;";
+      p.tech.forEach(tech => { const tg = el("span","tag"); tg.textContent=tech; tags.appendChild(tg); });
+      const lnk = el("div","lnk"); lnk.textContent="→ view on github"; lnk.onclick=()=>openLink(p.link);
+      card.appendChild(nm); card.appendChild(desc); card.appendChild(tags); card.appendChild(lnk);
+      t.appendChild(card);
+    });
+    t.appendChild(hln(`<span class="dim">Type <span class="accent">download</span> to get the full project details text file.</span>`));
+    termBody.appendChild(t); termBody.scrollTop = termBody.scrollHeight;
+  },
+
+  download() {
+    const a = document.createElement("a");
+    a.href = "projects_summary.txt";
+    a.download = "projects_summary.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    push("Downloading projects_summary.txt...", "green");
+  },
+
+  github() { openLink(U.github); push(`Opening → ${U.github}`, "muted"); },
+
+  social() {
+    const t = el("div","ob fade");
+    t.appendChild(hln(`<span class="accent bold">// Social</span>`));
+    t.appendChild(hr());
+    [
+      ["github",   U.github,   "var(--blue)"],
+      ["linkedin", U.linkedin, "var(--purple)"],
+      ["twitter",  U.twitter,  "var(--blue)"],
+      ["email",    U.email,    "var(--green)"],
+    ].forEach(([pl,url,col]) => {
+      const href = url.includes("@") ? "mailto:"+url : url;
+      t.appendChild(hln(
+        `<span class="dim" style="display:inline-block;min-width:90px">${pl}</span>` +
+        `<span class="lnk" style="color:${col}" onclick="openLink('${href}')">${esc(url)}</span>`
+      ));
+    });
+    termBody.appendChild(t); termBody.scrollTop = termBody.scrollHeight;
+  },
+
+  contact() {
+    const t = el("div","ob fade");
+    t.appendChild(hln(`<span class="accent bold">// Contact</span>`));
+    t.appendChild(hr());
+    [
+      ["email",    U.email,    "var(--green)",  "mailto:"+U.email],
+      ["github",   U.github,   "var(--blue)",   U.github],
+      ["linkedin", U.linkedin, "var(--purple)", U.linkedin],
+    ].forEach(([k,v,col,href]) => {
+      t.appendChild(hln(
+        `<span class="dim" style="display:inline-block;min-width:80px">${k}</span>` +
+        `<span class="lnk" style="color:${col}" onclick="openLink('${href}')">${esc(v)}</span>`
+      ));
+    });
+    t.appendChild(hr());
+    t.appendChild(ln("Response time: typically within 24–48 hours.","dim"));
+    termBody.appendChild(t); termBody.scrollTop = termBody.scrollHeight;
+  },
+
+  /* ══ INTERACTIVE ══ */
+
+  calc(args) {
+    if (!args.length) { push("Usage: calc <expression>  e.g. calc 2^10 + 55/5","muted"); return; }
+    let expr = args.join(" ")
+      .replace(/\^/g,"**")
+      .replace(/×/g,"*").replace(/÷/g,"/")
+      .replace(/[^0-9+\-*/().\s%]/g,"");
+    if (!expr.trim()) { push(`calc: invalid expression`,"red"); return; }
+    let result;
+    try {
+      // eslint-disable-next-line no-new-func
+      result = Function('"use strict";return('+expr+')')();
+      if (typeof result!=="number"||!isFinite(result)) throw 0;
+    } catch {
+      push(`calc: cannot evaluate "${args.join(" ")}"`, "red"); return;
+    }
+    const display = Number.isInteger(result) ? result : parseFloat(result.toFixed(10));
+    const t = el("div","ob fade");
+    const box = el("div","calc-box");
+    const ex = el("div","calc-expr"); ex.textContent = args.join(" ");
+    const eq = el("div","calc-eq");   eq.textContent = "=";
+    const rs = el("div","calc-res");  rs.textContent = display;
+    box.appendChild(ex); box.appendChild(eq); box.appendChild(rs);
+    t.appendChild(box); termBody.appendChild(t); termBody.scrollTop = termBody.scrollHeight;
+  },
+
+  print(args) { push(args.join(" ")||""); },
+  echo(args)  { CMD.print(args); },
+
+  ping(args) {
+    const host = args[0]||"github.com";
+    const t = el("div","ob fade");
+    t.appendChild(hln(`<span class="muted">PING ${esc(host)} — 56(84) bytes of data.</span>`));
+    const base = 8 + Math.random()*14;
+    for (let i=1; i<=4; i++) {
+      const ms = (base + Math.random()*5).toFixed(3);
+      const d = el("div","ping-row");
+      d.innerHTML = `64 bytes from <span class="blue">${esc(host)}</span>: icmp_seq=${i} ttl=55 time=<span class="ping-ms">${ms} ms</span>`;
+      t.appendChild(d);
+    }
+    t.appendChild(hr());
+    const avg = (base+2.5).toFixed(3);
+    t.appendChild(hln(`<span class="muted">--- ${esc(host)} ping statistics ---</span>`));
+    t.appendChild(hln(`<span class="muted">4 packets transmitted, 4 received, <span class="green">0% packet loss</span></span>`));
+    t.appendChild(hln(`<span class="muted">rtt min/avg/max = ${base.toFixed(3)}/<span class="accent">${avg}</span>/${(base+5).toFixed(3)} ms</span>`));
+    termBody.appendChild(t); termBody.scrollTop = termBody.scrollHeight;
+  },
+
+  run(args) {
+    const script = args.join(" ")||"main.py";
+    const ext = script.split(".").pop().toLowerCase();
+    const runners = {
+      py:["python3","Python 3.12.3"],js:["node","Node.js v22.4.0"],
+      ts:["ts-node","ts-node v10.9.2"],sh:["bash","GNU bash 5.2.21"],rb:["ruby","ruby 3.3.0"],
+    };
+    const [runner, ver] = runners[ext]||["bash","GNU bash 5.2.21"];
+    const t = el("div","ob fade");
+    t.appendChild(hln(`<span class="dim">[env]</span>  <span class="muted">${ver}</span>`));
+    t.appendChild(hln(`<span class="dim">[run]</span>  <span class="yellow">${runner} ${esc(script)}</span>`));
+    const g = el("div"); g.style.height="4px"; t.appendChild(g);
+    [
+      ["Loading modules…",      "dim"],
+      ["Initialising…",         "muted"],
+      ["Running pipeline…",     "muted"],
+      ["✓  Completed.",         "green"],
+      ["Process exited with code 0","dim"],
+    ].forEach(([txt,cls]) => t.appendChild(ln(txt,cls)));
+    termBody.appendChild(t); termBody.scrollTop = termBody.scrollHeight;
+  },
+
+  neofetch() {
+    const upSec = Math.floor((Date.now()-SESSION_START)/1000);
+    const upStr = upSec<60 ? `${upSec}s` : `${Math.floor(upSec/60)}m ${upSec%60}s`;
+    const t = el("div","ob fade");
+    const wrap = el("div","nf-wrap");
+    const logo = document.createElement("pre");
+    logo.className = "nf-logo fade";
+    logo.textContent =
+`  ██████╗
+ ██╔════╝
+ ██║
+ ██║
+ ╚██████╗
+  ╚═════╝`;
+    const info = el("div","nf-info");
+    info.appendChild(hln(`<span style="color:var(--accent);font-weight:600">${esc(U.handle)}@portfolio</span>`));
+    info.appendChild(hr());
+    [
+      ["OS",      U.os],
+      ["Shell",   U.shell],
+      ["Terminal",U.terminal],
+      ["Editor",  U.editor],
+      ["Session", upStr],
+      ["Cmds",    cmdHistory.length+" run"],
+      ["Theme",   document.documentElement.dataset.theme],
+    ].forEach(([k,v]) => {
+      info.appendChild(hln(`<span class="nf-k">${k}</span><span class="nf-v">  ${esc(v)}</span>`));
+    });
+    info.appendChild(hr());
+    const cb = el("div"); cb.style.cssText="display:flex;gap:4px;margin-top:2px;";
+    ["#ff5f57","#febc2e","#28c840","#6aadcf","#9e8fd6","#c9a96e","#5fb882","#d8d4cc"].forEach(c=>{
+      const b=el("div"); b.style.cssText=`width:16px;height:16px;border-radius:3px;background:${c};`; cb.appendChild(b);
+    });
+    info.appendChild(cb);
+    wrap.appendChild(logo); wrap.appendChild(info);
+    t.appendChild(wrap); termBody.appendChild(t); termBody.scrollTop=termBody.scrollHeight;
+  },
+
+  uptime() {
+    const upSec = Math.floor((Date.now()-SESSION_START)/1000);
+    const m=Math.floor(upSec/60), s=upSec%60;
+    const t = el("div","ob fade");
+    [
+      ["Session uptime",  m>0?`${m}m ${s}s`:`${s}s`],
+      ["Commands run",    cmdHistory.length+""],
+      ["Shell",           "zsh 5.9"],
+      ["User",            "visitor (guest)"],
+      ["Host",            "portfolio.sh"],
+    ].forEach(([k,v]) => {
+      const d=el("div","sys-row");
+      d.innerHTML=`<span class="sys-k">${k}</span><span class="sys-v">${esc(v)}</span>`;
+      t.appendChild(d);
+    });
+    termBody.appendChild(t); termBody.scrollTop=termBody.scrollHeight;
+  },
+
+  man(args) {
+    const cmd = (args[0]||"").toLowerCase();
+    const pages = {
+      calc:    {desc:"Evaluate mathematical expressions.",usage:"calc <expression>",
+                 opts:[["^","exponentiation"],["+−*/","arithmetic"],["()","grouping"],["%","modulo"]],
+                 ex:["calc 2^10","calc (100/4)*3","calc 1024 % 7"]},
+      ping:    {desc:"Simulated ICMP echo.",usage:"ping <host>",
+                 opts:[["<host>","domain or IP (default: github.com)"]],
+                 ex:["ping github.com","ping 1.1.1.1"]},
+      run:     {desc:"Fake-execute a script.",usage:"run <file.ext>",
+                 opts:[[".py .js .ts .sh .rb","supported"]],
+                 ex:["run train.py","run build.sh"]},
+      echo:    {desc:"Print text to terminal.",usage:"echo <text>",opts:[],ex:["echo hello world"]},
+      print:   {desc:"Alias for echo.",usage:"print <text>",opts:[],ex:["print hello"]},
+      neofetch:{desc:"Display system info.",usage:"neofetch",opts:[],ex:["neofetch"]},
+      uptime:  {desc:"Session uptime and stats.",usage:"uptime",opts:[],ex:["uptime"]},
+      theme:   {desc:"Toggle light / dark mode.",usage:"theme",opts:[],ex:["theme"]},
+      about:   {desc:"Show profile and bio.",usage:"about",opts:[],ex:["about"]},
+      skills:  {desc:"Tech stack and proficiency.",usage:"skills",opts:[],ex:["skills"]},
+      github:  {desc:"Open GitHub in new tab.",usage:"github",opts:[],ex:["github"]},
+      clear:   {desc:"Clear terminal output.",usage:"clear",opts:[],ex:["clear","cls"]},
+      cd:      {desc:"Navigate to a section.",usage:"cd <section>",
+                 opts:[["<section>","about | skills | experience | projects | social | contact"]],
+                 ex:["cd about","cd projects"]},
+    };
+    if (!cmd||!pages[cmd]) {
+      if(cmd) push(`man: no manual entry for '${cmd}'`,"red");
+      else push("Usage: man <command>","muted");
+      return;
+    }
+    const pg = pages[cmd];
+    const t = el("div","ob fade");
+    const wrap = el("div","man-wrap");
+    const hd = el("div","man-hd"); hd.textContent = cmd; wrap.appendChild(hd);
+    const addS = (title, html) => {
+      const s=el("div","man-sec"); s.textContent=title; wrap.appendChild(s);
+      const b=el("div","man-body"); b.innerHTML=html; wrap.appendChild(b);
+    };
+    addS("NAME",    `<span class="man-option">${esc(cmd)}</span> — ${esc(pg.desc)}`);
+    addS("SYNOPSIS",`<span class="man-option">${esc(pg.usage)}</span>`);
+    if (pg.opts.length)
+      addS("OPTIONS", pg.opts.map(([k,v])=>
+        `<div style="margin:2px 0"><span class="man-option">${esc(k)}</span>  ${esc(v)}</div>`).join(""));
+    addS("EXAMPLES", pg.ex.map(e=>
+      `<div style="margin:2px 0;color:var(--text-muted)">  $ <span style="color:var(--green)">${esc(e)}</span></div>`).join(""));
+    t.appendChild(wrap); termBody.appendChild(t); termBody.scrollTop=termBody.scrollHeight;
+  },
+
+  time()  {
+    const n=new Date();
+    push(n.toDateString()+"  "+n.toLocaleTimeString()+"  ("+Intl.DateTimeFormat().resolvedOptions().timeZone+")");
+  },
+  date()  { CMD.time(); },
+
+  theme() { toggleTheme(); },
+  clear() { termBody.innerHTML=""; },
+  cls()   { termBody.innerHTML=""; },
+  banner(){ showBanner(); },
+
+  cd(args) {
+    const d=(args[0]||"").replace(/^\//,"").toLowerCase();
+    const m={about:"about",projects:"projects",skills:"skills",experience:"experience",social:"social",contact:"contact"};
+    if (m[d]) { CMD[m[d]](); return; }
+    if (!d||d==="~") { push("visitor@portfolio:~ (you're already home)","muted"); return; }
+    push(`-zsh: cd: ${d}: No such file or directory`,"red");
+  },
+
+  pwd() { push("/home/visitor/portfolio"); },
+
+  exit() {
+    push(""); push("logout","dim");
+    push("Saving session…","dim");
+    push("[Process completed]","muted");
+    input.disabled=true;
+    input.placeholder="session ended — refresh to restart";
+  },
+};
+
+/* ══════════════════════════════════
+   INPUT HANDLER
+══════════════════════════════════ */
+input.addEventListener("keydown", e => {
+  if (e.key==="Enter") {
+    const raw=input.value.trim(); input.value="";
+    if (!raw) return;
+    cmdHistory.push(raw); histIdx=cmdHistory.length;
+    echoPrompt(raw);
+    const parts=raw.split(/\s+/);
+    const key=parts[0].toLowerCase().replace(/^\/+/,"");
+    const args=parts.slice(1);
+    if (CMD[key]) CMD[key](args);
+    else unknown(key);
+  }
+  if (e.key==="ArrowUp")   { e.preventDefault(); if(histIdx>0){histIdx--;input.value=cmdHistory[histIdx];} }
+  if (e.key==="ArrowDown") { e.preventDefault(); if(histIdx<cmdHistory.length-1){histIdx++;input.value=cmdHistory[histIdx];}else{histIdx=cmdHistory.length;input.value="";} }
+  if (e.key==="Tab") {
+    e.preventDefault();
+    const partial=input.value.toLowerCase().replace(/^\/+/,"");
+    const match=Object.keys(CMD).find(c=>c.startsWith(partial)&&c!==partial);
+    if (match) input.value=match;
+  }
+  if (e.key==="l"&&e.ctrlKey){ e.preventDefault(); termBody.innerHTML=""; }
+  if (e.key==="c"&&e.ctrlKey){ input.value=""; }
+});
+
+document.addEventListener("keydown", ev=>{
+  if(ev.target!==input&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey) input.focus();
+});
+
+/* ══════════════════════════════════
+   UNKNOWN
+══════════════════════════════════ */
+function unknown(cmd) {
+  const t=el("div","ob fade");
+  t.appendChild(ln(`zsh: command not found: ${cmd}`,"red"));
+  t.appendChild(ln("Type 'help' to see available commands.","dim"));
+  termBody.appendChild(t); termBody.scrollTop=termBody.scrollHeight;
+}
+
+/* ══════════════════════════════════
+   THEME
+══════════════════════════════════ */
+function toggleTheme() {
+  const html=document.documentElement;
+  const dark=html.dataset.theme==="dark";
+  html.dataset.theme=dark?"light":"dark";
+  document.getElementById("themeBtn").textContent=dark?"☾ dark":"☀ light";
+  push(`Theme switched to ${dark?"light":"dark"} mode.`,"dim");
+}
+
+/* ══════════════════════════════════
+   BANNER
+══════════════════════════════════ */
+function showBanner() {
+  const t=el("div","ob fade");
+  const art=document.createElement("pre");
+  art.className="banner-pre";
+  art.textContent=
+` ███████╗ ██████╗  ██████╗ ██╗███████╗████████╗██╗ ██████╗
+ ██╔════╝██╔════╝ ██╔═══██╗██║██╔════╝╚══██╔══╝██║██╔════╝
+ █████╗  ██║  ███╗██║   ██║██║███████╗   ██║   ██║██║
+ ██╔══╝  ██║   ██║██║   ██║██║╚════██║   ██║   ██║██║
+ ███████╗╚██████╔╝╚██████╔╝██║███████║   ██║   ██║╚██████╗
+ ╚══════╝ ╚═════╝  ╚═════╝ ╚═╝╚══════╝   ╚═╝   ╚═╝ ╚═════╝
+                                               C O D E R X`;
+  t.appendChild(art);
+  const tag=el("div","ln"); tag.style.cssText="color:var(--text-muted);font-size:12.5px;margin-top:6px;";
+  tag.textContent=U.tagline; t.appendChild(tag);
+  t.appendChild(hr());
+  [["OS",U.os],["Shell",U.shell],["Editor",U.editor]].forEach(([k,v])=>{
+    const d=el("div","ln dim"); d.style.fontSize="12px";
+    d.innerHTML=`<span style="min-width:70px;display:inline-block;color:var(--text-dim)">${k}</span>  <span style="color:var(--text-muted)">${esc(v)}</span>`;
+    t.appendChild(d);
+  });
+  t.appendChild(hr());
+  const hint=el("div","ln dim"); hint.style.fontSize="12px";
+  hint.innerHTML=`Type <span style="color:var(--green)">help</span> for all commands.  Try <span style="color:var(--green)">neofetch</span>, <span style="color:var(--green)">calc 2^16</span>, or <span style="color:var(--green)">ping github.com</span>.`;
+  t.appendChild(hint);
+  termBody.appendChild(t); termBody.scrollTop=termBody.scrollHeight;
+}
+
+/* ─── boot ─── */
+window.addEventListener("load",()=>{ showBanner(); input.focus(); });
+</script>
+</body>
+</html>
